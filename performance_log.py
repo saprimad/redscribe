@@ -98,7 +98,8 @@ def save_performance(record, output_directory):
     json_path.write_text(json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
     log_path.write_text(performance_summary(record) + '\n\n' +
                         f"Model: {record['model']}\nStarted (UTC): {record['started_utc']}\n" +
-                        record['timing_scope'] + '\n' + record['stage_overlap_note'] + '\n' +\n                        native_worker_summary(record), encoding='utf-8')
+                        record['timing_scope'] + '\n' + record['stage_overlap_note'] + '\n' +
+                        native_worker_summary(record), encoding='utf-8')
     return json_path, log_path
 
 
