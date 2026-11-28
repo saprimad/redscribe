@@ -53,3 +53,7 @@ timings. Worker diagnostic logs are local and restricted.
   results and their original software identity.
 
 Status: corrective candidate; automated and physical acceptance pending.
+
+### Readable lifecycle evidence
+
+The standard transcription performance JSON already records available native worker details. The paired text log now exposes the recorded exit code, shutdown strategy, cleanup status, elapsed cleanup time and diagnostic log basename. Missing evidence is labelled UNVERIFIED; an aborted worker is not a successful cleanup. Non-isolated backends do not receive fabricated worker metrics. Existing logs are not retroactively modified. No participant transcript or private diagnostic log is included in repository documentation.

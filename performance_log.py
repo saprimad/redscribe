@@ -70,6 +70,26 @@ def performance_summary(record):
             f"Word {stages.get('word_export', 0):.2f}s | cleanup {stages.get('cleanup', 0):.2f}s")
 
 
+def native_worker_summary(record):
+    """Expose only recorded, non-sensitive lifecycle evidence."""
+    if not any(key.startswith('native_worker_') for key in record):
+        return ''
+    code = record.get('native_worker_exit_code')
+    strategy = record.get('native_worker_shutdown')
+    failed = record.get('native_worker_cleanup_failed', False)
+    status = ('FAILED' if failed else 'ABORTED' if strategy == 'aborted'
+              else 'PASS' if code == 0 and strategy in
+              ('controlled_process_exit', 'normal_destructor') else 'UNVERIFIED')
+    seconds = record.get('stage_seconds', {}).get('native_worker_cleanup')
+    name = record.get('native_worker_log')
+    return ('Native worker lifecycle:\n'
+            f"native_worker_exit_code: {code if code is not None else 'UNVERIFIED'}\n"
+            f"native_worker_shutdown: {strategy or 'UNVERIFIED'}\n"
+            f"native_worker_cleanup_status: {status}\n"
+            f"native_worker_cleanup_seconds: {format(seconds, '.6f') if seconds is not None else 'UNVERIFIED'}\n"
+            f"native_worker_log: {Path(name).name if name else 'UNVERIFIED'}\n")
+
+
 def save_performance(record, output_directory):
     folder = Path(output_directory) / 'performance'
     folder.mkdir(parents=True, exist_ok=True)
@@ -78,7 +98,7 @@ def save_performance(record, output_directory):
     json_path.write_text(json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
     log_path.write_text(performance_summary(record) + '\n\n' +
                         f"Model: {record['model']}\nStarted (UTC): {record['started_utc']}\n" +
-                        record['timing_scope'] + '\n' + record['stage_overlap_note'] + '\n', encoding='utf-8')
+                        record['timing_scope'] + '\n' + record['stage_overlap_note'] + '\n' +\n                        native_worker_summary(record), encoding='utf-8')
     return json_path, log_path
 
 
