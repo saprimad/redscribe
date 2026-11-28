@@ -112,6 +112,27 @@ class NativeTranscriptionTests(unittest.TestCase):
         self.assertNotIn("private", log)
         self.assertFalse(w.process.is_alive())
 
+    def test_turbo_uses_controlled_exit_on_windows(self):
+        w = self.worker("turbo")
+        segments, _ = self.transcribe(w)
+        self.assertEqual(len(list(segments)), 2)
+        expected = "controlled_process_exit" if sys.platform == "win32" else "normal_destructor"
+        self.assertEqual(w.close(), expected)
+        self.assertEqual(w.process.exitcode, 0)
+        log = self.path.read_text()
+        self.assertIn("NATIVE UNLOAD PASS", log)
+        if sys.platform == "win32":
+            self.assertNotIn("WRAPPER RELEASE START", log)
+
+    def test_shared_shutdown_policy_is_narrow(self):
+        from redscribe.native_lifecycle import use_controlled_exit
+        for key in ("large-v3", "turbo"):
+            self.assertTrue(use_controlled_exit(key, "cuda", "win32"))
+            self.assertFalse(use_controlled_exit(key, "cpu", "win32"))
+            self.assertFalse(use_controlled_exit(key, "cuda", "linux"))
+        for key in ("medium", "Mesolitica Whisper v3", "BuzzASR Malay", "Qwen3-ASR 1.7B"):
+            self.assertFalse(use_controlled_exit(key, "cuda", "win32"))
+
     def test_python_diarisation_error_keeps_worker_available(self):
         w = self.worker("diarisation-error")
         with self.assertRaisesRegex(RuntimeError, r"\[REDACTED\]") as caught:

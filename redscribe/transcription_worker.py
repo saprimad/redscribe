@@ -10,6 +10,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
+from redscribe.native_lifecycle import use_controlled_exit
 
 
 class NativeTranscriptionWorkerError(RuntimeError):
@@ -94,7 +95,7 @@ def _serve(conn, key, log_path):
                 elif command == "close":
                     print("CLEANUP START", flush=True)
                     _unload_native(model)
-                    if key == "large-v3" and device == "cuda" and sys.platform == "win32":
+                    if use_controlled_exit(key, device, sys.platform):
                         # Match the already-tested benchmark workaround, but
                         # preserve standard decoding, streaming and fallback.
                         print("CONTROLLED PROCESS EXIT: wrapper retained", flush=True)

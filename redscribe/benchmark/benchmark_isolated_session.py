@@ -8,10 +8,11 @@ import os
 import sys
 import traceback
 from pathlib import Path
+from redscribe.native_lifecycle import use_controlled_exit
 
 
 def _controlled_shutdown(session, conn, log):
-    """Windows Large-v3 workaround, exclusively inside the disposable worker."""
+    """Windows CUDA Faster-Whisper workaround, exclusively inside the disposable worker."""
     session.prepare_controlled_shutdown()
     print("CONTROLLED PROCESS EXIT: wrapper destructor intentionally bypassed", file=log, flush=True)
     log.flush()
@@ -46,7 +47,7 @@ def _serve(conn, key, language, log_path):
                 command, argument = conn.recv()
                 if command == "close":
                     print("CLEANUP START", flush=True)
-                    if key == "large-v3" and sys.platform == "win32":
+                    if key not in EXTRA_MODELS and use_controlled_exit(key, session.device, sys.platform):
                         _controlled_shutdown(session, conn, log)
                     session.close()
                     session = None

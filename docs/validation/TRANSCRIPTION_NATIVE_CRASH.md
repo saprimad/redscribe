@@ -57,3 +57,7 @@ Status: corrective candidate; automated and physical acceptance pending.
 ### Readable lifecycle evidence
 
 The standard transcription performance JSON already records available native worker details. The paired text log now exposes the recorded exit code, shutdown strategy, cleanup status, elapsed cleanup time and diagnostic log basename. Missing evidence is labelled UNVERIFIED; an aborted worker is not a successful cleanup. Non-isolated backends do not receive fabricated worker metrics. Existing logs are not retroactively modified. No participant transcript or private diagnostic log is included in repository documentation.
+
+### Turbo physical incident and corrective scope
+
+On 29 November 2026 (Malaysia time), standard Turbo on 51b34d5 completed ASR and exports, then exited with 0xC0000409 after NATIVE UNLOAD PASS and WRAPPER RELEASE START. The parent survived and reported partial completion. This localises the observed failure to wrapper release, without establishing the upstream native defect. The shared shutdown policy now selects controlled exit for Windows CUDA Faster-Whisper Large-v3 and Turbo in both modes, only after explicit unload. Other runtimes are unchanged. The earlier P2 benchmark Turbo cleanup failure is a separate observation, not proof of an identical native stack. Physical Turbo acceptance in both modes remains pending; preserve existing predictions and private logs. No decoding, scoring or output changes are intended.
