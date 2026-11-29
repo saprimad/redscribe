@@ -35,7 +35,7 @@ class CompletionTests(unittest.TestCase):
                        model_output_folder=lambda *args: self.temp.name,
                        ensure_dir=lambda path: None, build_output_name=lambda **kwargs: 'trial',
                        available_output_paths=lambda *args: ('trial.xlsx', 'trial.docx'),
-                       create_whisper_model=Mock(return_value=(self.model, 'cuda', 'float16')),
+                       create_transcription_whisper_model=Mock(return_value=(self.model, 'cuda', 'float16', False)),
                        assign_speaker=lambda *args: 'UNKNOWN', sec_to_hms=str, sec_to_mmss=str,
                        split_sentences_universal=lambda text: [text],
                        distribute_times=lambda a, b, rows: [(a, b, rows[0])],
@@ -51,6 +51,7 @@ class CompletionTests(unittest.TestCase):
         self.app.base_output_dir = self.temp.name
         for attr in ('start_btn', 'stop_btn', 'status', 'progress_var', 'begin_model_activity',
                      'update_diarization_activity', 'end_diarization_activity', 'log_info',
+                     'mode_button',
                      'log_warning', 'log_live_segment'):
             setattr(self.app, attr, Mock())
         self.inputs = dict(audio_path='clip.wav', project='test', researcher='test', label='clip',
@@ -72,11 +73,13 @@ class CompletionTests(unittest.TestCase):
         def popup(*args):
             self.assertEqual(self.app.run_phase, 'idle')
             self.app.start_btn.config.assert_called_once_with(state='normal')
+            self.app.mode_button.configure.assert_called_once_with(state='normal')
             self.events.append('popup')
         self.ns['messagebox'].showinfo.side_effect = popup
         self.app.run_whisper(self.inputs)
         self.assertEqual(self.app.run_phase, 'finalising')
         self.app.start_btn.config.assert_not_called()
+        self.app.mode_button.configure.assert_not_called()
         self.flush()
         self.assertEqual(self.events, ['cleanup', 'popup'])
         self.ns['save_xlsx_with_early_report'].assert_called_once()
@@ -108,6 +111,54 @@ class CompletionTests(unittest.TestCase):
         console = [c.args[0] for c in self.ns['print_performance'].call_args_list]
         self.assertTrue(console[0].startswith('Performance [completed]:'))
         self.assertTrue(console[1].startswith('Performance log saved:'))
+
+    def isolate_fixture(self):
+        self.ns['create_transcription_whisper_model'].return_value = (self.model, 'cuda', 'float16', True)
+        self.model.shutdown_strategy = 'controlled_process_exit'
+        self.model.process.exitcode = 0
+
+    def test_isolated_worker_closes_after_exports_before_gui_completion(self):
+        self.isolate_fixture()
+        def close():
+            self.ns['save_xlsx_with_early_report'].assert_called_once()
+            self.ns['save_docx_transcript'].assert_called_once()
+            self.ns['messagebox'].showinfo.assert_not_called()
+        self.model.close.side_effect = close
+        self.app.run_whisper(self.inputs)
+        self.model.close.assert_called_once()
+        self.ns['messagebox'].showinfo.assert_not_called()
+        self.flush()
+        self.ns['messagebox'].showinfo.assert_called_once()
+        self.assertEqual(self.app.run_phase, 'idle')
+
+    def test_isolated_cleanup_failure_preserves_reports_without_success(self):
+        self.isolate_fixture()
+        self.model.close.side_effect = RuntimeError('native cleanup failed')
+        self.model.process.exitcode = 19
+        self.model.shutdown_strategy = 'aborted'
+        self.app.run_whisper(self.inputs)
+        self.flush()
+        self.ns['save_xlsx_with_early_report'].assert_called_once()
+        self.ns['save_docx_transcript'].assert_called_once()
+        self.ns['messagebox'].showinfo.assert_not_called()
+        self.app.status.set.assert_called_with('Native worker cleanup failed')
+        record = __import__('json').loads(next(Path(self.temp.name, 'performance').glob('*.json')).read_text())
+        self.assertEqual(record['outcome'], 'partial')
+        self.assertTrue(record['native_worker_cleanup_failed'])
+        self.assertEqual(record['native_worker_exit_code'], 19)
+
+    def test_stop_after_isolated_model_load_aborts_before_exports(self):
+        self.isolate_fixture()
+        def load(*args):
+            self.app.stop_event.set()
+            return (self.model, 'cuda', 'float16', True)
+        self.ns['create_transcription_whisper_model'].side_effect = load
+        self.app.run_whisper(self.inputs)
+        self.flush()
+        self.model.abort.assert_called_once()
+        self.model.close.assert_not_called()
+        self.ns['save_xlsx_with_early_report'].assert_not_called()
+        self.app.status.set.assert_called_with('Stopped; no reports were saved for this run')
 
     def test_performance_write_failure_does_not_block_completion(self):
         self.ns['save_performance'] = Mock(side_effect=PermissionError('read only'))
@@ -159,7 +210,7 @@ class CompletionTests(unittest.TestCase):
     def test_preflight_failure_returns_idle_without_processing(self):
         self.ns['preflight_model'].side_effect = self.ns['ModelPreflightError']('missing runtime')
         self.app.run_whisper(self.inputs)
-        self.ns['create_whisper_model'].assert_not_called()
+        self.ns['create_transcription_whisper_model'].assert_not_called()
         self.flush()
         self.app.status.set.assert_called_with('Requirements check failed; nothing processed')
         self.assertEqual(self.app.run_phase, 'idle')

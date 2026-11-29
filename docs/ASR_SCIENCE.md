@@ -1,6 +1,6 @@
 # ASR science, model architecture and benchmarking methodology
 
-A technical guide for researchers using RedScribe. This guide describes scientific principles, documented desktop model integrations, expected limitations and the separate experimental benchmarking workflow. It is not a claim of clinical-grade, verbatim or universally accurate transcription.
+A technical guide for researchers using RedScribe. This guide describes scientific principles, documented desktop model integrations, expected limitations and the experimental benchmarking workflow. It is not a claim of clinical-grade, verbatim or universally accurate transcription.
 
 ## 1. From sound to text
 
@@ -90,7 +90,7 @@ The documented desktop Faster-Whisper path may fall back from CUDA FP16 to CPU I
 
 ## 9. Experimental benchmarking and evidence
 
-Benchmarking remains on a separate [research branch](https://github.com/saprimad/redscribe/tree/refactor/benchmark-architecture), not the default desktop application. A user-reported seven-model single-recording Windows RTX 5070 run on 26 November 2026 produced completed statuses, worker exit codes of zero and scientific reports. See the [sanitised validation record](https://github.com/saprimad/redscribe/blob/refactor/benchmark-architecture/docs/validation/P1_SEVEN_MODEL_GPU_VALIDATION_2026-11-26.md). This is runtime evidence, not independent validation of model accuracy, full audio coverage, encryption or corpus-wide performance.
+Benchmarking is integrated into the v2.1.0 candidate as a distinct mode. A user-reported seven-model single-recording Windows RTX 5070 run on 26 November 2026 produced completed statuses, worker exit codes of zero and scientific reports. See the [sanitised validation record](https://github.com/saprimad/redscribe/blob/refactor/benchmark-architecture/docs/validation/P1_SEVEN_MODEL_GPU_VALIDATION_2026-11-26.md). The later candidate achieved seven clean worker exits; see the [physical runtime register](validation/PHYSICAL_RUNTIME_TEST_REGISTER.md). This is runtime evidence, not independent validation of model accuracy, full audio coverage, encryption or corpus-wide performance.
 
 CTC models in that preliminary run showed shorter processing times and higher deletion counts than several autoregressive candidates. These observations motivate coverage and decoding audits, not a causal conclusion about architecture. Raw participant data are not reproduced here.
 
@@ -106,7 +106,7 @@ For a planned 25-recording × seven-model comparison, recordings are paired unit
 | Approximate timestamps and descriptive summaries | Not validated word alignment or linguistic analysis |
 | Local processing after necessary downloads | Not a guarantee of complete offline operation, encryption or ethical compliance |
 | Performance records | Not identical to controlled scientific benchmarking |
-| Experimental benchmark evidence | Not a released main-branch feature or generalised accuracy claim |
+| Experimental benchmark evidence | Not formal release acceptance or a generalised accuracy claim |
 
 Always review the recording against the transcript before qualitative coding, quotation, publication or consequential use. Keep recordings, reference transcripts, credentials and identifying metadata private. Verify model licences separately. Hashing detects changes; locking coordinates access; encryption protects confidentiality. None implies the others.
 

@@ -80,6 +80,32 @@ class PerformanceTests(unittest.TestCase):
             self.assertEqual(json_path.parent.name, 'performance')
             self.assertEqual(len(list(Path(folder).rglob('*.json'))), 2)
 
+    def test_native_worker_evidence_in_readable_log(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for code, strategy, failed, expected in (
+                (0, 'controlled_process_exit', False, 'PASS'),
+                (0, 'normal_destructor', False, 'PASS'),
+                (19, 'aborted', True, 'FAILED'),
+                (1, 'aborted', False, 'ABORTED'),
+                (None, None, False, 'UNVERIFIED'),
+            ):
+                record = RunPerformance('test').finish()
+                record.update(native_worker_exit_code=code,
+                              native_worker_shutdown=strategy,
+                              native_worker_cleanup_failed=failed,
+                              native_worker_log='private_worker.log')
+                record['stage_seconds']['native_worker_cleanup'] = .22
+                json_path, log_path = save_performance(record, folder)
+                log = log_path.read_text()
+                self.assertIn('native_worker_cleanup_status: ' + expected, log)
+                self.assertIn('native_worker_exit_code: ' +
+                              (str(code) if code is not None else 'UNVERIFIED'), log)
+                self.assertIn('native_worker_cleanup_seconds: 0.220000', log)
+                self.assertIn('native_worker_log: private_worker.log', log)
+                self.assertEqual(json.loads(json_path.read_text()), record)
+            _, log_path = save_performance(RunPerformance('non-isolated').finish(), folder)
+            self.assertNotIn('Native worker lifecycle:', log_path.read_text())
+
     def test_repeated_stage_accumulates_and_duplicate_open_stage_rejected(self):
         for _ in range(2):
             self.perf.begin('cleanup'); self.tick(1); self.perf.end('cleanup')
