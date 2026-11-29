@@ -9,19 +9,19 @@ RedScribe is a local desktop application for researchers working with recorded i
 | Install the desktop application | [Installation](#installation) |
 | Transcribe an interview or run a benchmark | [Illustrated user guide](docs/user-guide/README.md) |
 | Choose models and install optional adapters | [Model setup](docs/MULTI_MODEL_ASR.md) |
-| Understand how outputs are generated and scored | [Scientific documentation](docs/scientific/README.md) |
+| Understand how outputs are generated and scored | [Scientific documentation](docs/scientific/README.md) · [Illustrated ASR science guide](docs/ASR_SCIENCE.md) |
 | Assess the release candidate or prepare a study | [Readiness assessment](docs/scientific/RELEASE_READINESS.md) |
 
 ## Installation
 
-These instructions use the development branch for v2.1.0. The [main branch](https://github.com/saprimad/redscribe/tree/main) contains the stable transcription application. For formal workstation acceptance use the [pinned Windows GPU procedure](docs/validation/WINDOWS_GPU_ACCEPTANCE.md).
+These instructions are for the v2.1.0 candidate, with both Transcription and Benchmarking modes. The archived v2.0.0 remains separately citable; merging source does not constitute a formal release. For formal workstation acceptance use the [pinned Windows GPU procedure](docs/validation/WINDOWS_GPU_ACCEPTANCE.md).
 
 ### Windows
 
 Install Git, Python 3.11 with Tkinter, and FFmpeg. In PowerShell, create a dedicated environment.
 
 ```powershell
-git clone --branch redscribe-benchmark-timeline https://github.com/saprimad/redscribe.git
+git clone https://github.com/saprimad/redscribe.git
 cd redscribe
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -36,7 +36,7 @@ The transcription application can use Faster-Whisper on CPU. The five optional A
 
 ```bash
 brew install git python@3.11 python-tk@3.11 ffmpeg
-git clone --branch redscribe-benchmark-timeline https://github.com/saprimad/redscribe.git
+git clone https://github.com/saprimad/redscribe.git
 cd redscribe
 "$(brew --prefix python@3.11)/bin/python3.11" -m venv .venv
 source .venv/bin/activate
@@ -60,11 +60,11 @@ python redscribe_gpu.py
 
 ## Validation and interpretation
 
-A historical RTX 5070 run processed one full-length recording with seven models. The paired outputs provide an example of error counts and efficiency measurements for that recording. The current readiness assessment identifies the workstation checks and study approvals still required for a larger comparison. [Historical runtime record](docs/validation/P1_SEVEN_MODEL_GPU_VALIDATION_2026-11-26.md) · [Current validation and release gates](docs/scientific/RELEASE_READINESS.md)
+Historical RTX 5070 runs processed full-length recordings with seven models. The final observed candidate run completed all seven with zero worker exits; see the [physical runtime register](docs/validation/PHYSICAL_RUNTIME_TEST_REGISTER.md). The paired outputs provide an example of error counts and efficiency measurements for that recording. The current readiness assessment identifies the workstation checks and study approvals still required for a larger comparison. [Historical runtime record](docs/validation/P1_SEVEN_MODEL_GPU_VALIDATION_2026-11-26.md) · [Current validation and release gates](docs/scientific/RELEASE_READINESS.md)
 
 ## Citation
 
-When citing the archived transcription software, use the recorded version 2.0.0 and DOI. For a study using the development branch, also identify the exact Git commit and effective model configurations. [Citation metadata](CITATION.cff) · [Zenodo record](https://doi.org/10.5281/zenodo.22941754) · [Change history](CHANGELOG.md)
+When citing the archived transcription software, use the recorded version 2.0.0 and DOI. For a study using the candidate source, also identify the exact Git commit and effective model configurations. [Citation metadata](CITATION.cff) · [Zenodo record](https://doi.org/10.5281/zenodo.22941754) · [Change history](CHANGELOG.md)
 
 ## Authors
 
