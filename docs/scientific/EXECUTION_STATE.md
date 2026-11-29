@@ -11,3 +11,7 @@ Checkpoint 5da7f53 produced 228 full regression passes on each of Windows and Ub
 The integrated application baseline is 24cafc03effd13d88f61b2167216cf358d90ce18. PR #29 merged and the post-merge regression and documentation jobs succeeded. Preserve this revision as the software comparator for subsequent editorial changes. [Post-merge checks](https://github.com/saprimad/redscribe/actions/runs/46078817753)
 
 Consolidation delivered for review: navigation, supervisory and publication briefing, subsystem traceability, technical reference, candidate CI evidence, release draft and operator checklist. Physical acceptance, author and rights confirmation, research authorisation and independent human review remain outstanding. [Index](README.md)
+
+## Final native benchmark validation
+
+Candidate c16c8f0 passed all three CI workflows and the operator's seven-model physical benchmark with seven clean exits. See [physical runtime register](../validation/PHYSICAL_RUNTIME_TEST_REGISTER.md). Preserve the tested application revision. Formal scientific acceptance and public release remain open; no feature expansion.

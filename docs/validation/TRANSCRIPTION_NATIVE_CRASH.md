@@ -52,7 +52,7 @@ timings. Worker diagnostic logs are local and restricted.
   branch in a separate checkout only after the GPU is free. Preserve P2
   results and their original software identity.
 
-Status: corrective candidate; automated and physical acceptance pending.
+Status: benchmark native runtime passed on c16c8f0; Standard Turbo corrective retest and remaining scientific gates open. See [physical runtime register](PHYSICAL_RUNTIME_TEST_REGISTER.md).
 
 ### Readable lifecycle evidence
 
@@ -61,3 +61,5 @@ The standard transcription performance JSON already records available native wor
 ### Turbo physical incident and corrective scope
 
 On 29 November 2026 (Malaysia time), standard Turbo on 51b34d5 completed ASR and exports, then exited with 0xC0000409 after NATIVE UNLOAD PASS and WRAPPER RELEASE START. The parent survived and reported partial completion. This localises the observed failure to wrapper release, without establishing the upstream native defect. The shared shutdown policy now selects controlled exit for Windows CUDA Faster-Whisper Large-v3 and Turbo in both modes, only after explicit unload. Other runtimes are unchanged. The earlier P2 benchmark Turbo cleanup failure is a separate observation, not proof of an identical native stack. Physical Turbo acceptance in both modes remains pending; preserve existing predictions and private logs. No decoding, scoring or output changes are intended.
+
+Final candidate benchmark evidence: all seven workers exited zero with completed cleanup; see the [physical runtime register](PHYSICAL_RUNTIME_TEST_REGISTER.md). This supersedes the pending benchmark Turbo cleanup observation above, but not the pending Standard Turbo retest.
