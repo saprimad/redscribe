@@ -298,6 +298,16 @@ def create_whisper_model(model_size: str, status_callback=None, *, strict_benchm
         raise RuntimeError(f"Unable to load the Whisper model on any available device. Last error: {last_error}")
 
 
+def create_transcription_whisper_model(model_size, notify, check_stop, log_path):
+    """Keep the normal decoder settings; isolate native Windows Whisper only."""
+    if os.name == "nt":
+        from redscribe.transcription_worker import WindowsWhisperWorker
+        worker = WindowsWhisperWorker(model_size, log_path, notify, check_stop)
+        return worker, worker.device, worker.precision, True
+    model, device, precision = create_whisper_model(model_size, notify)
+    return model, device, precision, False
+
+
 def release_gpu_cache():
     """Release unreferenced model allocations between independent recordings."""
     gc.collect()
@@ -2013,6 +2023,45 @@ class RedScribeApp:
                     self.root.after(0, self.complete_run, cancelled, completion)
 
     def _run_whisper(self, inputs: dict):
+        # The GUI and exports remain in the parent; the Windows Whisper worker
+        # has explicit ownership on success, error and cancellation paths.
+        owned = []
+        performance = inputs.get("_performance")
+        try:
+            completion = self._run_whisper_impl(inputs, owned)
+        except BaseException:
+            if owned:
+                worker = owned[0]
+                try:
+                    worker.abort()
+                finally:
+                    if performance is not None:
+                        performance.details.update(native_worker_shutdown=worker.shutdown_strategy,
+                                                   native_worker_exit_code=worker.process.exitcode)
+            raise
+        if owned:
+            worker = owned[0]
+            if performance is not None:
+                performance.begin("native_worker_cleanup")
+            try:
+                worker.close()
+            except Exception as exc:
+                if performance is not None:
+                    if performance.outcome == "completed":
+                        performance.outcome = "partial"
+                    performance.details["native_worker_cleanup_failed"] = True
+                self.root.after(0, self.log_warning, f"Native transcription cleanup failed: {exc}")
+                return lambda detail=str(exc): self.show_run_error(
+                    "Native transcription cleanup", f"{detail}\n\nAny saved reports remain on disk.",
+                    "Native worker cleanup failed")
+            finally:
+                if performance is not None:
+                    performance.end("native_worker_cleanup")
+                    performance.details.update(native_worker_shutdown=worker.shutdown_strategy,
+                                               native_worker_exit_code=worker.process.exitcode)
+        return completion
+
+    def _run_whisper_impl(self, inputs: dict, owned: list):
         start_clock = time.time()
         performance = inputs.get("_performance") or RunPerformance(model_label(inputs["whisper_model"]))
 
@@ -2046,12 +2095,18 @@ class RedScribeApp:
                 performance.end("asr_model_preparation")
             self.root.after(0, self.show_model_notification, state, message)
 
+        isolated = False
         try:
             if inputs["whisper_model"] in EXTRA_MODELS:
                 model = LocalASR(inputs["whisper_model"], inputs.get("language"), self.check_stop, notify_model)
                 actual_device, actual_compute_type = "cuda", "float16"
             else:
-                model, actual_device, actual_compute_type = create_whisper_model(inputs["whisper_model"], notify_model)
+                worker_log = os.path.join(self.base_output_dir, "performance", performance.run_id + "_native_worker.log")
+                model, actual_device, actual_compute_type, isolated = create_transcription_whisper_model(
+                    inputs["whisper_model"], notify_model, self.check_stop, worker_log)
+                if isolated:
+                    owned.append(model)
+                    performance.details["native_worker_log"] = os.path.basename(worker_log)
             self.check_stop()
             self.actual_whisper_device = actual_device
             self.actual_whisper_compute_type = actual_compute_type
@@ -2078,7 +2133,8 @@ class RedScribeApp:
                 self.root.after(0, self.update_diarization_activity, stage, completed, total)
 
             try:
-                diarization_turns = run_diarization(
+                diarization_runner = model.diarize if isolated else run_diarization
+                diarization_turns = diarization_runner(
                     audio_path=audio_path,
                     hf_token=inputs["hf_token"],
                     preferred_device=actual_device,
@@ -2095,6 +2151,8 @@ class RedScribeApp:
                 raise
             except Exception as e:
                 self.check_stop()
+                if isolated and not model.is_usable:
+                    raise  # A dead native worker cannot provide a valid fallback.
                 diarization_status = f"Skipped / failed: {e}"
                 self.root.after(
                     0,
