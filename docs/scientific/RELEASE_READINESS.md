@@ -1,5 +1,9 @@
 # Consolidated scientific review and readiness assessment
 
+## Latest operational decision — 11 December 2026
+
+**GO for software operational readiness and benchmarking execution** at audited baseline `7a3b11c`. See [operational acceptance and 25-recording handover](../validation/MAJOR_EXPERIMENT_HANDOVER_2026-12-11.md) for evidence, operator-reported tests, preliminary human feedback and the execution scope. Historical release holds below are retained for provenance, not renewed operational blockers. Research authorisation, frozen protocol and empirical/publication evidence remain distinct; no formal scientific release is declared here.
+
 ## Current corrective validation
 
 The [central validation evidence summary](VALIDATION_EVIDENCE.md) links seven verified jobs at final PR head 61a9acb, identifies the earlier tested revision and records the evidential scope of the merge.
