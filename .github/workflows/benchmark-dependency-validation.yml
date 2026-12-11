@@ -1,7 +1,7 @@
 name: Benchmark dependency validation
 on:
   pull_request:
-    branches: [main, redscribe-benchmark-timeline]
+    branches: [main, dev]
   workflow_dispatch:
 permissions:
   contents: read
