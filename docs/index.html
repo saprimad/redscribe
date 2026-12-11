@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RedScribe is a local Windows and macOS desktop tool for research speech transcription, speaker diarisation, and editable Excel and Word reports.">
-  <title>RedScribe — Research Speech Transcription</title>
+  <meta name="description" content="RedScribe is a local desktop tool for research speech transcription and scientific ASR benchmarking, with editable transcripts and reproducible benchmark reports.">
+  <title>RedScribe — Research Transcription and Scientific Benchmarking</title>
   <style>
     :root { color-scheme: light; --ink:#172231; --muted:#566474; --red:#ad283a; --red-dark:#841c2d; --cream:#faf7f3; --line:#e5e0da; --white:#fff; }
     * { box-sizing:border-box; }
@@ -87,16 +87,16 @@
 <body>
   <header><nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="#top">Red<span>Scribe</span></a>
-    <div class="navlinks"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#outputs">Outputs</a><a href="#workflow">How it works</a><a href="#recording-tips">Recording tips</a><a href="#samples">Evaluation sources</a><a href="#download">Get started</a></div>
+    <div class="navlinks"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#benchmarking">Benchmarking</a><a href="#outputs">Outputs</a><a href="#workflow">How it works</a><a href="#recording-tips">Recording tips</a><a href="#samples">Evaluation sources</a><a href="#download">Get started</a></div>
   </nav></header>
   <main id="top">
     <div class="hero"><div class="wrap hero-grid">
-      <div><div class="eyebrow">Research speech transcription · v2.0.0</div>
-        <h1>From recording to a reviewable transcript.</h1>
-        <p class="lead">RedScribe transcribes research speech locally on Windows and macOS and prepares an Excel verification workbook and an editable Word report.</p>
-        <div class="badges" aria-label="RedScribe platform and release information"><span class="badge">v2.0.0</span><span class="badge">Windows 10/11</span><span class="badge">macOS · Apple Silicon</span><span class="badge">Local processing</span><a class="badge" href="https://doi.org/10.5281/zenodo.22941754">Zenodo DOI</a></div>
-        <div class="actions"><a class="button" href="https://github.com/saprimad/redscribe">View source on GitHub</a><a class="button secondary" href="#outputs">Explore the outputs</a></div>
-        <p class="note">Source code is available under PolyForm Noncommercial 1.0.0. Python setup is required; this is not a one-click installer.</p>
+      <div><div class="eyebrow">Research transcription and ASR benchmarking · v2.1.0 candidate</div>
+        <h1>From recording to research evidence.</h1>
+        <p class="lead">RedScribe prepares reviewable research transcripts locally and compares ASR systems against researcher-approved verbatim references in Scientific Benchmarking Mode.</p>
+        <div class="badges" aria-label="RedScribe platform and release information"><span class="badge">v2.1.0 candidate</span><span class="badge">Windows 10/11</span><span class="badge">macOS · Apple Silicon</span><span class="badge">Local processing</span><a class="badge" href="https://doi.org/10.5281/zenodo.22941754">Zenodo · archived v2.0.0</a></div>
+        <div class="actions"><a class="button" href="https://github.com/saprimad/redscribe">View source on GitHub</a><a class="button secondary" href="#benchmarking">Explore benchmarking</a></div>
+        <p class="note">Source code is available under PolyForm Noncommercial 1.0.0. The current development candidate is not a new archived release. Python setup is required.</p>
       </div>
       <figure class="app-preview">
         <a href="images/new%20UI.png" target="_blank" rel="noopener noreferrer" aria-label="Open the RedScribe desktop screenshot at full size">
@@ -120,6 +120,24 @@
         <div class="card"><div class="icon">05</div><h3>Follow progress</h3><p>Follow English diarisation stages, animated activity and elapsed time, with real per-stage percentages where available. A speaker timeline preview appears before transcription.</p></div>
         <div class="card"><div class="icon">06</div><h3>Save and manage your token</h3><p>Open Settings from the header or Speakers panel to save a token in the system credential store, remove it, or use a masked session entry with Show/Hide. Check Token reports local availability without testing model access.</p></div>
       </div>
+    </div></section>
+
+    <section id="benchmarking" class="demo"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Scientific Benchmarking Mode</div><h2>Ready for the major benchmark.</h2><p>Operational readiness confirmed for benchmark execution on the frozen software baseline, 11 December 2026. The planned study compares seven ASR models across 25 recordings using approved verbatim references.</p></div>
+      <div class="grid" aria-label="Planned experiment scope">
+        <article class="card"><div class="eyebrow">Recordings</div><h2>25</h2><p>Approved audio–reference pairs</p></article>
+        <article class="card"><div class="eyebrow">ASR models</div><h2>7</h2><p>Core models, strict CUDA FP16</p></article>
+        <article class="card"><div class="eyebrow">Planned evaluations</div><h2>175</h2><p>Model–recording observations</p></article>
+      </div>
+      <div class="demo-grid" style="margin-top:36px">
+        <div><h3>Structured scientific evaluation</h3><p class="note">The benchmark reports raw WER and CER, edit counts, inference time, real-time factor and sampled resource observations. Approved references, checkpoint integrity and resumable execution support reproducibility.</p><p class="note">A seven-model physical GPU pilot completed with CUDA FP16 and zero worker exits. Author-reported testing provided satisfactory operational feedback. The 175-cell synthetic tests validate the matrix and resume workflow; the planned native experiment has not yet been reported as completed.</p><p class="note">The desktop workflow runs individual recordings; the existing backend supports a multi-recording matrix. Strict benchmarking requires an appropriately configured NVIDIA CUDA workstation.</p><div class="actions"><a class="button" href="https://github.com/saprimad/redscribe/blob/main/docs/validation/MAJOR_EXPERIMENT_HANDOVER_2026-12-11.md">Benchmark readiness &amp; handover</a><a class="button secondary" href="https://github.com/saprimad/redscribe/blob/main/docs/user-guide/README.md">User guide</a></div></div>
+        <figure class="app-preview"><a href="user-guide/screenshots/04-live-benchmark-monitor.png"><img src="user-guide/screenshots/04-live-benchmark-monitor.png" loading="lazy" alt="Historical RedScribe benchmark live monitor showing a seven-model single-recording run."></a><figcaption>Historical single-recording benchmark interface. This illustration is not the result of the planned 25-recording study.</figcaption></figure>
+      </div>
+      <div class="output-grid" style="margin-top:30px">
+        <article class="output"><strong>SCIENTIFIC REPORT · PDF</strong><h3>Results and figures</h3><p>Recognition errors, efficiency, model comparisons and scientific figures.</p><a href="user-guide/sample-outputs/Sample%20Scientific%20Report.pdf">View historical sample report</a></article>
+        <article class="output"><strong>SCIENTIFIC RESULTS · XLSX</strong><h3>Numerical evidence</h3><p>Model summaries, recording-level metrics and efficiency data.</p><a href="user-guide/sample-outputs/Sample%20Scientific%20Results.xlsx">View historical sample workbook</a></article>
+      </div>
+      <p class="note" style="margin-top:20px">Software operational readiness does not constitute independent scientific validation or research authorisation. The software remains under feature freeze; study results will be reported separately. All private research inputs and working data must remain in authorised storage.</p>
     </div></section>
 
     <section id="workspace" class="outputs"><div class="wrap"><div class="section-head"><div class="eyebrow">Desktop workspace</div><h2>More room for the conversation.</h2><p>A scrollable left panel keeps Audio file, compact Study details, Transcription and Speakers together. Study details opens by default and can be collapsed after entering the study name, researcher, interview label and period.</p><p>The live transcript uses larger text and consistent speaker colours. Consecutive segments from the same speaker join one paragraph, with the first timestamp and speaker label shown once beside the text. A speaker change starts a new paragraph; individual timestamps remain in the underlying data and Excel output.</p><p>Settings contains the diarisation and token controls. Start, Stop, Open output folder and status remain visible below the workspace.</p></div></div></section>

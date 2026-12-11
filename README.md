@@ -206,6 +206,8 @@ The executive summary identifies the recording scope and counts completed, faile
 
 ## Reliability and validation
 
+**Current operating decision (11 December 2026): GO for benchmark execution.** See the [25-recording benchmark handover](docs/validation/MAJOR_EXPERIMENT_HANDOVER_2026-12-11.md) for the frozen software scope, recorded evidence, current single-recording GUI and multi-recording backend routes, and separate research responsibilities. No new software development is requested absent an actual defect or material change.
+
 Native worker isolation protects the desktop from some backend failures. Record the outcome of inference, preservation of the prediction, worker exit code and cleanup as separate events. A cancellation may terminate a worker with a non-zero code. A cleanup failure after a checkpoint calls for checking the saved prediction and score integrity even when inference completed.
 
 ![Resume decision based on experiment identity and verified completed cells](docs/scientific/figures/08.svg)

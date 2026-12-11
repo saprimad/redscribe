@@ -1,5 +1,7 @@
 # Physical runtime test register
 
+**11 December 2026 addendum:** [Operational GO and major benchmark handover](MAJOR_EXPERIMENT_HANDOVER_2026-12-11.md) records the operator's confirmation of prior individual audio processing and the current static audit. The original observations and limitations below are preserved unchanged; no new physical run is claimed.
+
 Updated 29 November 2026 (Malaysia time). Operator-supplied evidence reviewed in conversation. This summary excludes participant identifiers, transcript content, private paths, credentials and input hashes. Keep original evidence in restricted research storage.
 
 | Event | Revision | Observed outcome |

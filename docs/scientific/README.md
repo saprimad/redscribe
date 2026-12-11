@@ -15,6 +15,8 @@ The development baseline for this review is d2ab724. The scientific question det
 
 ## Review and release preparation
 
+- [Current operational GO and 25-recording benchmark handover](../validation/MAJOR_EXPERIMENT_HANDOVER_2026-12-11.md)
+
 - [Supervisor briefing and publication plan](SUPERVISOR_BRIEFING.md)
 - [Technical reference](TECHNICAL_REFERENCE.md) and [requirements verification matrix](REQUIREMENTS_MATRIX.md)
 - [Validation evidence by revision](VALIDATION_EVIDENCE.md)
