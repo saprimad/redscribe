@@ -1,5 +1,7 @@
 # Execution handover
 
+Housekeeping note (11 December 2026): the handover below is historical. Its former development branch is preserved at `archive/benchmark-timeline-20261211` (`132eff0c55e4ddf8ceab4dfc30698128dff61976`). For archive inspection use `git fetch origin --tags` and `git switch --detach archive/benchmark-timeline-20261211`; for new development use `dev` and for stable operation use `main`. The archive tip is not a substitute for any specifically recorded validation SHA.
+
 Fetch saprimad/redscribe branch redscribe-benchmark-timeline. Verify its HEAD and compare git diff --stat d2ab724..HEAD. Read the [master specification](MASTER_EXECUTION_SPECIFICATION.md), [register](TASK_REGISTER.md), [index](README.md) and [readiness decision](RELEASE_READINESS.md). Documentation checkpoints through 5fedebf were fetched from the remote during preparation of this handover. The commit containing this handover and its descendants can be located by path history.
 
 The public PDF and workbook arithmetic was checked for seven models. See [exact values, tolerances and hashes](STATISTICS.md). The [nineteen reference records](REFERENCES.md) and [model inventory](MODELS.md) retain unresolved primary-source and model-revision questions. [Claim matrix](CLAIMS.md) and [figures](figures/README.md) point to source symbols and distinguish static, synthetic and historical evidence. Names of sensitive inputs and raw data are unnecessary for recovery.
