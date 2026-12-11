@@ -158,11 +158,13 @@ Before official experiments, confirm ethics and consent coverage for secondary A
 
 ## 8. Current operating instructions
 
+Housekeeping note (11 December 2026): this section records the original operating instructions. For historical inspection the final branch tip is preserved at `archive/benchmark-timeline-20261211`; use specifically recorded commit SHAs to reproduce individual validation runs. For current stable operation use `main`, and for development use `dev`.
+
 On the Windows workstation, close RedScribe before switching versions:
 
 ```powershell
-git fetch origin
-git switch --detach origin/redscribe-benchmark-timeline
+git fetch origin --tags
+git switch --detach archive/benchmark-timeline-20261211
 git log -1 --oneline
 python -X faulthandler -u redscribe_gpu.py
 ```

@@ -4,6 +4,8 @@
 **Branch:** `redscribe-benchmark-timeline` (experimental; `main` unchanged)  
 **Target:** Reliability and transparent reporting for a future defensible IEEE ASR-comparison study.
 
+Housekeeping note (11 December 2026): historical branch names describe the original audit. The archive tag preserves the final branch tip, not necessarily the exact audited revision. The checkout example below now uses that archive rather than the retired development branch.
+
 ## Scope and testing honesty
 
 Inspected the source for `benchmark_pilot.py`, `benchmark_batch.py`, `benchmark_ui.py`, `benchmark_batch_ui.py`, `benchmark_reference.py`, `benchmark_config.py`, `benchmark_resources.py`, `model_options.py`, `asr_backends.py` and the existing synthetic tests. Examined single-model continuation, source preflight, human-paired references, cancellation, batch failures, per-model reporting, resource monitoring, cleanup and CSV/JSON persistence.
@@ -56,9 +58,8 @@ Inspected the source for `benchmark_pilot.py`, `benchmark_batch.py`, `benchmark_
 ## Controlled verification on desktop
 
 ```powershell
-git fetch origin
-git switch redscribe-benchmark-timeline
-git pull --ff-only
+git fetch origin --tags
+git switch --detach archive/benchmark-timeline-20261211
 python -m pip install python-docx
 python -m unittest discover -s tests -p "test_benchmark*.py" -v
 python redscribe_gpu.py

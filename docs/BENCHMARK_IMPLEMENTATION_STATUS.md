@@ -77,10 +77,11 @@ Functional benchmark execution, DOCX parsing and speaker filtering, validated gr
 - `tests/test_benchmark_batch.py` defines synthetic pairing and cross-speaker overlap tests. All tests require execution on the researcher's Windows environment; no actual RTX 5070 run was performed remotely.
 
 ### First smoke test instructions
+
+Housekeeping note (11 December 2026): the original development branch is archived at `archive/benchmark-timeline-20261211`. The checkout below retrieves its final tip, not necessarily the exact revision of the original smoke test. Use `main` for current stable use or `dev` for new development.
 ```powershell
-git fetch origin
-git switch redscribe-benchmark-timeline
-git pull --ff-only
+git fetch origin --tags
+git switch --detach archive/benchmark-timeline-20261211
 python -m pip install -r requirements-benchmark.txt
 python -m unittest discover -s tests -p "test_benchmark*.py"
 python redscribe_gpu.py

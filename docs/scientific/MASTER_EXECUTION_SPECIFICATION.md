@@ -6,7 +6,9 @@
 
 **GitHub repository:** https://github.com/saprimad/redscribe
 
-**Authorised development branch:** `redscribe-benchmark-timeline`
+**Authorised development branch (original specification):** `redscribe-benchmark-timeline`
+
+**Housekeeping note (11 December 2026):** the historical branch is archived at `archive/benchmark-timeline-20261211`. For future development, `dev` supersedes the historical branch, including the push instruction below. The scientific scope and original validation checkpoints remain unchanged.
 
 **Target release:** v2.1.0
 
