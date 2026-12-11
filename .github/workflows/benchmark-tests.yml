@@ -3,8 +3,8 @@ name: Benchmark runner synthetic tests
 on:
   push:
     branches:
-      - redscribe-benchmark-timeline
-      - refactor/benchmark-architecture
+      - main
+      - dev
     paths:
       - "benchmark_*.py"
       - "redscribe/**"
@@ -15,7 +15,8 @@ on:
       - ".github/workflows/benchmark-tests.yml"
   pull_request:
     branches:
-      - redscribe-benchmark-timeline
+      - main
+      - dev
   workflow_dispatch:
 
 permissions:
